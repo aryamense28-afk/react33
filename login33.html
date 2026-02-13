@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .box {
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            background-color: white;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        p {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login Form</h2>
+
+    <input type="text" id="logUsername" placeholder="Username">
+    <input type="password" id="logPassword" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="logMsg"></p>
+</div>
+
+<script>
+    let storedUsername = "admin";
+    let storedPassword = "admin123";
+
+    function login() {
+        let username = document.getElementById("logUsername").value.trim();
+        let password = document.getElementById("logPassword").value.trim();
+        let msg = document.getElementById("logMsg");
+
+        if (username === "" || password === "") {
+            msg.innerText = "All fields are required!";
+            msg.style.color = "red";
+            return;
+        }
+
+        if (username.length < 3 || password.length < 6) {
+            msg.innerText = "Username must be 3+ chars, Password 6+ chars.";
+            msg.style.color = "red";
+            return;
+        }
+
+        if (username === storedUsername && password === storedPassword) {
+            msg.innerText = "Welcome! Login successful.";
+            msg.style.color = "green";
+        } else {
+            msg.innerText = "Invalid username or password!";
+            msg.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>

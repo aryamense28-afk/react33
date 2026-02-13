@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Object</title>
+</head>
+<body>
+
+    <h2>Car Details</h2>
+    <div id="output"></div>
+
+    <script>
+        const car = {
+            name: "BMW",
+            model: "XS",
+            year: 2024,
+            color: "Black"
+        };
+
+        document.getElementById("output").innerHTML = `
+            Name: ${car.name} <br>
+            Model: ${car.model} <br>
+            Year: ${car.year} <br>
+            Color: ${car.color} <br>
+        `;
+    </script>
+
+</body>
+</html>

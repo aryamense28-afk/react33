@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <h2>movie details</h2>
+           <div id="output"></div>
+    <script>
+      const movie =  {
+        name:"Mediyagha",
+        producer : "Anirudh Ravishankar",
+        director : "Jayprakaesh narayan",
+        music : "shreya ghosal",
+        published : 2021 
+
+      }
+            document.getElementById("output").innerHTML = `
+            Name: ${movie.name} <br>
+            producer: ${movie.producer} <br>
+            director: ${movie.director} <br>
+            music: ${movie.music} <br>
+             published: ${movie.published} <br>
+        `;
+    </script>
+    <table>
+        <td>movie</td>
+        <td>producer</td>
+        <td>director</td>
+        <td>music</td>
+        <td>published</td>
+    </table>
+</body>
+</html>

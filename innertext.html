@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>innerText Example</title>
+</head>
+<body>
+
+<div id="text-example">
+  <p>Hello i am aarya<strong>welcome to programming World!</strong></p>
+</div>
+
+<button id="change-text">Change innerText</button>
+
+<script>
+  const textDiv = document.querySelector('#text-example');
+  console.log('Original innerText:', textDiv.innerText);
+
+  document.querySelector('#change-text').addEventListener('click', () => {
+    textDiv.innerText = 'This is now just plain text, no HTML!';
+  });
+</script>
+
+</body>
+</html>

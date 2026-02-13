@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Result</h2>
+
+<input type="text" id="studentName" placeholder="Enter student name"><br><br>
+<input type="text" id="studentMarks" placeholder="Enter student marks"><br><br>
+<button onclick="checkGrade()">Check Result</button>
+
+<p id="result"></p>
+
+<h3>Result Table</h3>
+<table id="resultTable">
+    <tr>
+        <th>Student Name</th>
+        <th>Marks</th>
+        <th>Grade</th>
+    </tr>
+</table>
+
+<script>
+function checkGrade() {
+    let name = document.getElementById("studentName").value.trim();
+    let marks = document.getElementById("studentMarks").value.trim();
+    let result = document.getElementById("result");
+
+    if (name === "" || marks === "") {
+        result.innerHTML = "Please enter both the name and marks ❗";
+        return;
+    }
+
+    marks = Number(marks);
+    let grade = "";
+
+    if (marks < 40) {
+        grade = "Fail ";
+    } else if (marks >= 40 && marks < 60) {
+        grade = "Pass ";
+    } else {
+        grade = "Grade A++ ";
+    }
+
+    result.innerHTML = `${name} scored ${marks} marks → ${grade}`;
+
+
+    const table = document.getElementById("resultTable");
+    const row = table.insertRow();
+    const cell1 = row.insertCell(0);
+    const cell2 = row.insertCell(1);
+    const cell3 = row.insertCell(2);
+
+    cell1.innerText = name;
+    cell2.innerText = marks;
+    cell3.innerText = grade;
+
+    document.getElementById("studentName").value = "";
+    document.getElementById("studentMarks").value = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User System</title>
+  <style>
+    body { font-family: Arial; background-color: #f2f2f2; }
+    .box { width: 300px; margin: 50px auto; padding: 20px; background: white; text-align: center; border: 1px solid #ccc; }
+    input, button { width: 100%; padding: 8px; margin-top: 10px; }
+    button { background: #114d13; color: white; border: none; cursor: pointer; }
+    p { font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="box" id="registerBox">
+  <h2>Register</h2>
+  <input type="text" id="regUsername" placeholder="Username">
+  <input type="text" id="regEmail" placeholder="Email">
+  <input type="password" id="regPassword" placeholder="Password">
+  <button onclick="register()">Register</button>
+  <p id="regMsg"></p>
+  <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+</div>
+
+<div class="box hidden" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="loginUsername" placeholder="Username">
+  <input type="password" id="loginPassword" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="loginMsg"></p>
+  <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+</div>
+
+<div class="box hidden" id="profileBox">
+  <h2>User Profile</h2>
+  <p><b>Username:</b> <span id="profileUsername"></span></p>
+  <p><b>Email:</b> <span id="profileEmail"></span></p>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+function showRegister() {
+  document.getElementById('registerBox').classList.remove('hidden');
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('profileBox').classList.add('hidden');
+}
+
+function showLogin() {
+  document.getElementById('registerBox').classList.add('hidden');
+  document.getElementById('loginBox').classList.remove('hidden');
+  document.getElementById('profileBox').classList.add('hidden');
+}
+
+function register() {
+  let username = document.getElementById('regUsername').value;
+  let email = document.getElementById('regEmail').value;
+  let password = document.getElementById('regPassword').value;
+  let msg = document.getElementById('regMsg');
+
+  if(!username || !email || !password) {
+    msg.innerText = "All fields are required!";
+    msg.style.color = "red";
+    return;
+  }
+
+  let user = { username, email, password };
+  localStorage.setItem('user', JSON.stringify(user));
+
+  msg.innerText = "Registration successful!";
+  msg.style.color = "green";
+
+  setTimeout(showLogin, 1000);
+}
+
+function login() {
+  let storedUser = JSON.parse(localStorage.getItem('user'));
+  let username = document.getElementById('loginUsername').value;
+  let password = document.getElementById('loginPassword').value;
+  let msg = document.getElementById('loginMsg');
+
+  if(!storedUser) {
+    msg.innerText = "No user found. Please register.";
+    msg.style.color = "red";
+    return;
+  }
+
+  if(username === storedUser.username && password === storedUser.password) {
+    showProfile(storedUser);
+  } else {
+    msg.innerText = "Invalid credentials!";
+    msg.style.color = "red";
+  }
+}
+
+function showProfile(user) {
+  document.getElementById('profileUsername').innerText = user.username;
+  document.getElementById('profileEmail').innerText = user.email;
+
+  document.getElementById('registerBox').classList.add('hidden');
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('profileBox').classList.remove('hidden');
+}
+
+function logout() {
+  document.getElementById('profileBox').classList.add('hidden');
+  showLogin();
+}
+let storedUser = JSON.parse(localStorage.getItem('user'));
+if(storedUser) {
+  showLogin();
+} else {
+  showRegister();
+}
+</script>
+
+</body>
+</html>

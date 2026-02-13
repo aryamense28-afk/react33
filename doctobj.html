@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Object Example</title>
+</head>
+<body>
+
+    <h2>Student Details</h2>
+    <div id="output"></div>
+
+    <script>
+        let student = {
+            name: "Aarya",
+            age: 24,
+            course: "MCA",
+            marks: 74,
+            city: "Baramati",
+            hobby: "Singing"
+        };
+
+        document.getElementById("output").innerHTML = `
+            Name: ${student.name} <br>
+            Age: ${student.age} <br>
+            Course: ${student.course} <br>
+            Marks: ${student.marks} <br>
+            City: ${student.city} <br>
+            Hobby: ${student.hobby} <br>
+        `;
+    </script>
+
+</body>
+</html>

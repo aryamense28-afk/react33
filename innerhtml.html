@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>innerHTML Example</title>
+</head>
+<body>
+
+<div id="content">
+  <p>i am aarya welcome to programming world with intresting facts</p>
+</div>
+
+<button id="change-html">Change innerHTML</button>
+
+<script>
+  const contentDiv = document.querySelector('#content');
+  console.log('Original innerHTML:', contentDiv.innerHTML);
+
+  document.querySelector('#change-html').addEventListener('click', () => {
+    contentDiv.innerHTML = '<h2>New Heading</h2><p>Added <em>HTML</em> content!</p>';
+  });
+</script>
+
+</body>
+</html>

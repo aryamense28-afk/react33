@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details Table</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 50%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student Details</h2>
+
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Value</th>
+        </tr>
+        <tbody id="output"></tbody>
+    </table>
+
+    <script>
+        let student = {
+            name: "Aarya",
+            age: 24,
+            course: "MCA",
+            marks: 74,
+            city: "Baramati",
+            hobby: "Singing",
+            college: "ABC College",
+            semester: 4,
+            result: "Pass"
+        };
+
+        let output = document.getElementById("output");
+
+        for (let key in student) {
+            output.innerHTML += `
+                <tr>
+                    <td>${key}</td>
+                    <td>${student[key]}</td>
+                </tr>
+            `;
+        }
+    </script>
+
+</body>
+</html>

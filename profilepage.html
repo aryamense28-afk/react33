@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <style>
+    body { font-family: Arial; background: #f2f2f2; }
+    .box {
+      width: 300px;
+      margin: 100px auto;
+      padding: 20px;
+      background: white;
+      text-align: center;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px;
+      width: 100%;
+      background: #114d13;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>User Profile</h2>
+  <p><b>Username:</b> <span id="username"></span></p>
+  <p><b>Email:</b> <span id="email"></span></p>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+let user = JSON.parse(localStorage.getItem("userData"));
+
+if (!user) {
+  window.location.href = "login.html";
+}
+
+document.getElementById("username").innerText = user.username;
+document.getElementById("email").innerText = user.email;
+
+function logout() {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "loginpage.html";
+}
+</script>
+
+</body>
+</html>

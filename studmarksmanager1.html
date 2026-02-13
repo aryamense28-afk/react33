@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Manager</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+form{
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    width: 300px;
+    margin-bottom: 20px;
+}
+
+input{
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+}
+
+button{
+    padding: 8px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+#studentContainer{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.card{
+    background: white;
+    padding: 15px;
+    width: 200px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px gray;
+}
+
+.pass{
+    color: green;
+    font-weight: bold;
+}
+
+.fail{
+    color: red;
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2>Add Student</h2>
+
+<form id="studentForm">
+
+    <input type="text" id="name" placeholder="Student Name" required>
+    <input type="number" id="sub1" placeholder="Subject 1 Marks" required>
+    <input type="number" id="sub2" placeholder="Subject 2 Marks" required>
+
+    <button type="submit">Add Student</button>
+
+</form>
+
+
+<button onclick="showAll()">Show All Students</button>
+<button onclick="showPassed()">Show Passed Students</button>
+
+<hr>
+
+<div id="studentContainer"></div>
+
+
+<script>
+
+let students = [];
+document.getElementById("studentForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const sub1 = Number(document.getElementById("sub1").value);
+    const sub2 = Number(document.getElementById("sub2").value);
+
+    const student = {
+        name: name,
+        marks: [sub1, sub2]
+    };
+
+    students.push(student);
+
+    this.reset();
+    displayStudents(students);
+});
+function displayStudents(studentArray){
+
+    const container = document.getElementById("studentContainer");
+    container.innerHTML = "";
+
+    studentArray.map(stu => {
+
+        const total = stu.marks.reduce((sum, mark) => sum + mark, 0);
+
+        const status = total >= 40 ? "Pass" : "Fail";
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <h3>${stu.name}</h3>
+            <p>Subject 1: ${stu.marks[0]}</p>
+            <p>Subject 2: ${stu.marks[1]}</p>
+            <p>Total: ${total}</p>
+            <p class="${status === "Pass" ? "pass" : "fail"}">${status}</p>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+function showPassed(){
+
+    const passedStudents = students.filter(stu => {
+        const total = stu.marks.reduce((sum, mark) => sum + mark, 0);
+        return total >= 40;
+    });
+
+    displayStudents(passedStudents);
+}
+function showAll(){
+    displayStudents(students);
+}
+
+</script>
+
+</body>
+</html>

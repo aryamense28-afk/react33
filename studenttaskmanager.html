@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Marks Table</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(120deg, #000509, #f7faff);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+        }
+
+        h2 {
+            font-weight: bold;
+            color: #fd0d6d;
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            border-radius: 20px !important;
+        }
+
+        table {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Student Marks Record</h2>
+    <form class="card p-3 mb-3" onsubmit="addStudent(event)">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input type="text" id="name" class="form-control" placeholder="Student Name" required>
+            </div>
+            <div class="col-md-4">
+                <input type="text" id="subject" class="form-control" placeholder="Subject" required>
+            </div>
+            <div class="col-md-4">
+                <input type="number" id="marks" class="form-control" placeholder="Marks" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3 w-100">
+            Add Student
+        </button>
+    </form>
+    <div class="text-center mb-3">
+        <button class="btn btn-primary me-1" onclick="showAll()">All</button>
+        <button class="btn btn-success me-1" onclick="showPassed()">Passed</button>
+        <button class="btn btn-danger me-1" onclick="showFailed()">Failed</button>
+        <button class="btn btn-info me-1" onclick="showTotal()">Total</button>
+        <button class="btn btn-warning me-1" onclick="showAverage()">Average</button>
+        <button class="btn btn-dark" onclick="showTopper()">Topper</button>
+    </div>
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <h4 class="text-center text-primary mt-3" id="result"></h4>
+</div>
+
+<script>
+    let students = [];
+
+    function addStudent(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let subject = document.getElementById("subject").value;
+        let marks = Number(document.getElementById("marks").value);
+
+        students.push({ name, subject, marks });
+
+        document.getElementById("name").value = "";
+        document.getElementById("subject").value = "";
+        document.getElementById("marks").value = "";
+
+        showAll();
+    }
+
+    function display(data) {
+        let tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+
+        data.forEach((s, index) => {
+            let result = s.marks >= 35 ? "Pass" : "Fail";
+            let cls = s.marks >= 35 ? "pass" : "fail";
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${s.name}</td>
+                    <td>${s.subject}</td>
+                    <td>${s.marks}</td>
+                    <td class="${cls}">${result}</td>
+                </tr>
+            `;
+        });
+    }
+
+    function showAll() {
+        clearResult();
+        display(students);
+    }
+
+    function showPassed() {
+        clearResult();
+        display(students.filter(s => s.marks >= 35));
+    }
+
+    function showFailed() {
+        clearResult();
+        display(students.filter(s => s.marks < 35));
+    }
+
+    function showTotal() {
+        let total = students.reduce((sum, s) => sum + s.marks, 0);
+        document.getElementById("result").innerText = "Total Marks: " + total;
+    }
+
+    function showAverage() {
+        let total = students.reduce((sum, s) => sum + s.marks, 0);
+        let avg = (total / students.length).toFixed(2);
+        document.getElementById("result").innerText = "Average Marks: " + avg;
+    }
+
+    function showTopper() {
+        let topper = students.reduce((max, s) => s.marks > max.marks ? s : max);
+        document.getElementById("result").innerText =
+            `Topper: ${topper.name} (${topper.subject}) - ${topper.marks}`;
+    }
+
+    function clearResult() {
+        document.getElementById("result").innerText = "";
+    }
+</script>
+
+</body>
+</html>
